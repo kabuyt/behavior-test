@@ -5,39 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>行動選択テスト / Test lựa chọn hành động</title>
 <link rel="stylesheet" href="styles.css?v=8">
+<script>
+  // 受験言語: 面接管理のQRが lang=id を付ける。無ければベトナム語（従来どおり）。
+  if (new URLSearchParams(location.search).get('lang') === 'id') {
+    document.documentElement.dataset.lang = 'id';
+    document.title = '行動選択テスト / Tes pilihan tindakan';
+  }
+</script>
+<style>
+  html[data-lang="id"] .lang-vi { display: none !important; }
+  html:not([data-lang="id"]) .lang-id { display: none !important; }
+</style>
 </head>
 <body>
 
 <!-- ステップ1: 受験者情報入力 -->
 <section id="step-intro" class="screen active">
   <div class="card">
-    <h1>行動選択テスト<br><span class="vi">Test lựa chọn hành động</span></h1>
+    <h1>行動選択テスト<br><span class="vi lang-vi">Test lựa chọn hành động</span><span class="vi lang-id" lang="id">Tes pilihan tindakan</span></h1>
     <p class="lead">
       このテストに正解はありません。<br>
       自分の考えに一番近い答えを選んでください。<br>
-      <span class="vi">Trong bài kiểm tra này không có đáp án chính xác tuyệt đối. Hãy lựa chọn câu trả lời phù hợp nhất với suy nghĩ của bản thân.</span>
+      <span class="vi lang-vi">Trong bài kiểm tra này không có đáp án chính xác tuyệt đối. Hãy lựa chọn câu trả lời phù hợp nhất với suy nghĩ của bản thân.</span><span class="vi lang-id" lang="id">Tes ini tidak memiliki jawaban yang benar atau salah. Pilihlah jawaban yang paling sesuai dengan pikiran Anda sendiri.</span>
     </p>
 
     <ul class="notice">
-      <li>全6問 / <span class="vi">Tổng cộng 6 câu</span></li>
-      <li>制限時間 10分 / <span class="vi">Thời gian làm bài: 10 phút</span></li>
-      <li>送信後の修正はできません / <span class="vi">Không thể chỉnh sửa sau khi gửi</span></li>
+      <li>全6問 / <span class="vi lang-vi">Tổng cộng 6 câu</span><span class="vi lang-id" lang="id">Total 6 soal</span></li>
+      <li>制限時間 10分 / <span class="vi lang-vi">Thời gian làm bài: 10 phút</span><span class="vi lang-id" lang="id">Waktu pengerjaan: 10 menit</span></li>
+      <li>送信後の修正はできません / <span class="vi lang-vi">Không thể chỉnh sửa sau khi gửi</span><span class="vi lang-id" lang="id">Jawaban tidak dapat diubah setelah dikirim</span></li>
     </ul>
 
     <form id="intro-form">
       <p id="managed-notice" class="managed-notice" hidden>
         候補者専用URLです。表示された氏名を確認して開始してください。<br>
-        <span class="vi">Đây là đường dẫn dành riêng cho ứng viên. Vui lòng xác nhận họ tên trước khi bắt đầu.</span>
+        <span class="vi lang-vi">Đây là đường dẫn dành riêng cho ứng viên. Vui lòng xác nhận họ tên trước khi bắt đầu.</span><span class="vi lang-id" lang="id">Ini adalah tautan khusus untuk peserta. Silakan periksa nama yang tertera sebelum mulai.</span>
       </p>
       <p id="intro-error" class="intro-error" hidden></p>
       <label>
-        氏名 / <span class="vi">Họ tên</span>
+        氏名 / <span class="vi lang-vi">Họ tên</span><span class="vi lang-id" lang="id">Nama</span>
         <input type="text" id="name" required placeholder="例: NGUYEN VAN A"
-          oninvalid="this.setCustomValidity('このフィールドに名前をいれてください / Vui lòng nhập tên của bạn')"
+          oninvalid="this.setCustomValidity(document.documentElement.dataset.lang === 'id' ? 'このフィールドに名前をいれてください / Silakan masukkan nama Anda' : 'このフィールドに名前をいれてください / Vui lòng nhập tên của bạn')"
           oninput="this.setCustomValidity('')">
       </label>
       <button type="submit" class="primary">
-        テスト開始 / <span class="vi">Bắt đầu</span>
+        テスト開始 / <span class="vi lang-vi">Bắt đầu</span><span class="vi lang-id" lang="id">Mulai</span>
       </button>
     </form>
   </div>
@@ -54,7 +65,7 @@
 
   <footer class="test-footer">
     <button id="submit-btn" class="primary" disabled>
-      回答を送信 / <span class="vi">Gửi bài</span>
+      回答を送信 / <span class="vi lang-vi">Gửi bài</span><span class="vi lang-id" lang="id">Kirim jawaban</span>
     </button>
     <p class="progress" id="progress">0 / 6</p>
   </footer>
@@ -63,16 +74,16 @@
 <!-- ステップ3: 送信完了 -->
 <section id="step-done" class="screen">
   <div class="card center">
-    <h1>✓ 送信完了<br><span class="vi">Đã gửi thành công</span></h1>
+    <h1>✓ 送信完了<br><span class="vi lang-vi">Đã gửi thành công</span><span class="vi lang-id" lang="id">Berhasil dikirim</span></h1>
     <p>お疲れさまでした。結果は後日担当者よりご連絡いたします。</p>
-    <p class="vi">Cảm ơn bạn đã làm bài. Kết quả sẽ được phụ trách liên lạc lại sau.</p>
+    <p class="vi lang-vi">Cảm ơn bạn đã làm bài. Kết quả sẽ được phụ trách liên lạc lại sau.</p><p class="vi lang-id" lang="id">Terima kasih telah mengerjakan tes. Hasilnya akan disampaikan oleh petugas di kemudian hari.</p>
     <p class="muted" id="done-meta"></p>
   </div>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="questions.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="questions.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

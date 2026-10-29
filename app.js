@@ -13,6 +13,11 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  // 受験言語。面接管理のQRが lang=id を付ける。無ければベトナム語（従来どおり）。
+  const TEST_LANG = new URLSearchParams(window.location.search).get('lang') === 'id' ? 'id' : 'vi';
+  const tl = (vi, id) => (TEST_LANG === 'id' ? id : vi);
+  const local = (item) => (TEST_LANG === 'id' ? (item.ind || item.vi) : item.vi);
+  if (TEST_LANG === 'id' && $('name')) $('name').placeholder = '例: SITI RAHAYU';
   const show = (id) => {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     $(id).classList.add('active');
@@ -28,7 +33,7 @@
     startButton.disabled = true;
     $('name').disabled = true;
     if (!interviewId || !candidateNo) {
-      showIntroError('受験URLが正しくありません。担当者に新しいQR受験票を確認してください。\nĐường dẫn dự thi không hợp lệ. Vui lòng liên hệ người phụ trách.');
+      showIntroError('受験URLが正しくありません。担当者に新しいQR受験票を確認してください。\n' + tl('Đường dẫn dự thi không hợp lệ. Vui lòng liên hệ người phụ trách.', 'Tautan tes tidak valid. Silakan hubungi petugas.'));
       return;
     }
 
@@ -39,7 +44,7 @@
     });
     const candidate = Array.isArray(data) ? data[0] : null;
     if (error || !candidate) {
-      showIntroError('候補者を確認できませんでした。この企業では行動選択テストを実施しない設定か、URLが古い可能性があります。\nKhông thể xác nhận ứng viên. Vui lòng liên hệ người phụ trách.');
+      showIntroError('候補者を確認できませんでした。この企業では行動選択テストを実施しない設定か、URLが古い可能性があります。\n' + tl('Không thể xác nhận ứng viên. Vui lòng liên hệ người phụ trách.', 'Peserta tidak dapat dikonfirmasi. Silakan hubungi petugas.'));
       return;
     }
 
@@ -79,7 +84,7 @@
     container.innerHTML = QUESTIONS.map(q => `
       <article class="question" id="q-${q.n}">
         <h2><span class="qnum">【${q.n}】</span> ${escapeHtml(q.ja)}</h2>
-        <p class="vi">${escapeHtml(q.vi)}</p>
+        <p class="vi">${escapeHtml(local(q))}</p>
         <div class="choices">
           ${q.choices.map(c => `
             <label class="choice">
@@ -88,7 +93,7 @@
                 <span class="choice-id">${c.id}</span>
                 <span class="choice-text">
                   <span>${escapeHtml(c.ja)}</span>
-                  <span class="vi">${escapeHtml(c.vi)}</span>
+                  <span class="vi">${escapeHtml(local(c))}</span>
                 </span>
               </span>
             </label>
@@ -130,7 +135,7 @@
 
   // 送信
   $('submit-btn').addEventListener('click', () => {
-    if (!confirm('回答を送信します。よろしいですか？\nBạn chắc chắn muốn gửi bài?')) return;
+    if (!confirm('回答を送信します。よろしいですか？\n' + tl('Bạn chắc chắn muốn gửi bài?', 'Yakin ingin mengirim jawaban?'))) return;
     submitAnswers(false);
   });
 
